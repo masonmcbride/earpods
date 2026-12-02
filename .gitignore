@@ -1,0 +1,10 @@
+/earpods
+/.venv/
+/.vendor/
+/.cache/
+/recordings/
+/.agents/
+/.codex/
+/.aws/
+*.exe
+__pycache__/

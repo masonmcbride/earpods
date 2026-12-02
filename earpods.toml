@@ -1,0 +1,56 @@
+# One authoritative config. Native executable uses this file's path set at build time.
+# Only these scalar keys/tables are accepted; unknown keys are errors.
+[audio]
+sample_rate = 48000
+block_frames = 128 # maximum processing chunk; hardware capture period is reported at startup
+buffer_ms = 5 # render queue margin beyond the model's 16 ms output hop
+source = "Headset (EarPods)"
+sink = "Voicemeeter AUX Input"
+
+[dsp]
+enabled = true
+input_gain_db = 0.0
+highpass_hz = 65.0
+expander_threshold_db = -52.0
+expander_ratio = 1.3
+expander_range_db = 10.0
+compressor_threshold_db = -20.0
+compressor_ratio = 3.0
+compressor_knee_db = 8.0
+attack_ms = 10.0
+release_ms = 100.0
+makeup_db = 2.0
+agc_enabled = false
+agc_target_db = -24.0 # RMS target, not LUFS
+agc_max_gain_db = 6.0
+limiter_ceiling_db = -1.0 # sample-peak ceiling; true-peak compliance pending
+
+# Suggested EarPods starting EQ. Broad peaking filters, applied in order.
+[eq1]
+frequency_hz = 150.0 # vocal body
+q = 0.7
+gain_db = 4.0
+[eq2]
+frequency_hz = 250.0 # warmth
+q = 1.0
+gain_db = 2.0
+[eq3]
+frequency_hz = 1200.0 # nasal resonance
+q = 1.0
+gain_db = -2.0
+[eq4]
+frequency_hz = 3500.0 # harshness
+q = 0.8
+gain_db = -3.0
+
+[deesser]
+frequency_hz = 6500.0
+q = 1.2
+threshold_db = -28.0
+max_reduction_db = 3.0
+
+[dynamic_eq]
+frequency_hz = 250.0
+q = 0.8
+threshold_db = -24.0
+max_reduction_db = 0.0
